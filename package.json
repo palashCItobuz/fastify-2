@@ -1,0 +1,42 @@
+{
+  "name": "mt_evsetup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "clean:migrations": "rimraf dist/migrations",
+    "build:migrations": "npm run clean:migrations && tsc -p tsconfig.migrations.json",
+    "start": "node dist/index",
+    "dev": "ts-node-dev --respawn index",
+    "migrate": "ts-node-dev --esm ./node_modules/.bin/node-pg-migrate -m migrations -d $DATABASE_URL -t 1718459999999",
+    "migrate:up": "node ./node_modules/node-pg-migrate/bin/node-pg-migrate up -m dist/migrations --migration-file-extension js -d $DATABASE_URL",
+    "migrate:down": "node ./node_modules/node-pg-migrate/bin/node-pg-migrate down -m dist/migrations --migration-file-extension js -d $DATABASE_URL",
+    "migrate:create": "node ./node_modules/node-pg-migrate/bin/node-pg-migrate create -m migrations --migrations-table pgmigrations --migration-file-language ts"
+  },
+  "type": "commonjs",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.2.0",
+    "@types/pg": "^8.15.5",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@fastify/env": "^5.0.2",
+    "axios": "^1.11.0",
+    "bcrypt": "^6.0.0",
+    "fastify": "^5.4.0",
+    "fastify-plugin": "^5.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "node-pg-migrate": "^8.0.3",
+    "pg": "^8.16.3"
+  }
+}

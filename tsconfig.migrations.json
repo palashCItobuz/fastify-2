@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "nodenext",
+    "outDir": "dist/migrations",
+    "rootDir": "migrations",
+    "esModuleInterop": true,
+    "strict": true,
+    "declaration": false, // ❌ no .d.ts
+    "sourceMap": false // ❌ no .map
+  },
+  "include": [
+    "migrations"
+  ]
+}
